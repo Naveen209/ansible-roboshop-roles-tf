@@ -10,4 +10,4 @@
 
 - name: Loading schema
   ansible.builtin.shell:
-    cmd: mongosh --host mongodb.roboshopservice.store < /app/schema/{{component}}.js
+    cmd: mongosh --host localhost < /app/schema/{{component}}.js
