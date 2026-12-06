@@ -2,6 +2,10 @@
   ansible.builtin.copy:
     src: mongo.repo
     dest: /etc/yum.repos.d/mongodb-org-7.0.repo
+- name: Copy catalogue js
+  ansible.builtin.copy:
+    src: catalogue.js
+    dest: /tmp/catalogue.js
 - name: Install mongodb
   ansible.builtin.yum:
     name: mongodb-org
@@ -20,3 +24,6 @@
   ansible.builtin.service:
     name: mongod
     state: restarted
+- name: Loading schema catalogue
+  ansible.builtin.shell:
+    cmd: mongosh --host localhost < /tmp/catalogue.js
