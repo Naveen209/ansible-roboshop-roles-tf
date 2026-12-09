@@ -19,10 +19,10 @@
     cmd: npm install
     chdir: /app
 
-- name: Loading schema
-  ansible.builtin.import_role:
-    name: common
-    tasks_from: load-mongo-schema
+# - name: Loading schema
+#   ansible.builtin.import_role:
+#     name: common
+#     tasks_from: load-mongo-schema
 
 - name: Daemon reload and start
   ansible.builtin.import_role:
