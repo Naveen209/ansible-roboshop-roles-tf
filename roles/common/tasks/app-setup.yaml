@@ -32,10 +32,16 @@
 #     dest: /app
 #     remote_src: yes
 
-- name: Download and extract Nexus artifact in a single step
+- name: Download application code from Nexus
+  ansible.builtin.get_url:
+    url: "{{ nexus_url }}/{{ component }}/{{ group_id }}/{{ component }}/{{ app_version }}/{{ component }}-{{ app_version }}.zip"
+    dest: "/tmp/{{ component }}-{{ app_version }}.zip"
+    url_username: "{{ nexus_user }}"
+    url_password: "{{ nexus_password }}"
+    
+
+- name: Unzip the artifact
   ansible.builtin.unarchive:
-    src: "{{nexus_url}}/{{component}}/{{group_id}}/{{component}}/{{app_version}}/{{component}}-{{app_version}}.zip"
+    src: "/tmp/{{ component }}-{{ app_version }}.zip"
     dest: "/app"
-    remote_src: yes
-    url_username: "{{nexus_user}}"
-    url_password: "{{nexus_password}}"
+    remote_src: true
