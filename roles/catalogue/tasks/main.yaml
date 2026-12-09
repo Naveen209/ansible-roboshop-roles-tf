@@ -1,7 +1,7 @@
 #common installation under common role
 #catalogue role has tasks to setup catalogue service
 #need to import nadejs.yaml to catalogue role
-- name: Print variable using var
+- name: Print app version
   ansible.builtin.debug:
     var: app_version
 - name: Install nodejs

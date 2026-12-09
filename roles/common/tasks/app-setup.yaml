@@ -21,13 +21,21 @@
     path: /app
     state: directory
 
-- name: Download application code
-  ansible.builtin.get_url:
-    url: https://roboshop-builds.s3.amazonaws.com/{{component}}.zip
-    dest: /tmp
+# - name: Download application code
+#   ansible.builtin.get_url:
+#     url: https://roboshop-builds.s3.amazonaws.com/{{component}}.zip
+#     dest: /tmp
 
-- name: unzip the artifact
+# - name: unzip the artifact
+#   ansible.builtin.unarchive:
+#     src: /tmp/{{component}}.zip
+#     dest: /app
+#     remote_src: yes
+
+- name: Download and extract Nexus artifact in a single step
   ansible.builtin.unarchive:
-    src: /tmp/{{component}}.zip
-    dest: /app
+    src: "{{nexus_url}}/{{component}}/{{group_id}}/{{component}}/{{app_version}}/{{component}}-{{app_version}}.zip"
+    dest: "/app
     remote_src: yes
+    url_username: "{{nexus_user}}"
+    url_password: "{{nexus_password}}"
